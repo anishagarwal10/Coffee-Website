@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIR — Artisan Coffee House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- ═══════════════════════════ LOADER ═══════════════════════════ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-cup">
+        <div class="cup-body"></div>
+        <div class="cup-handle"></div>
+        <div class="cup-saucer"></div>
+        <div class="steam s1"></div>
+        <div class="steam s2"></div>
+        <div class="steam s3"></div>
+      </div>
+      <p class="loader-text">Brewing your experience…</p>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M6 10h16v14a4 4 0 01-4 4H10a4 4 0 01-4-4V10z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M22 13h2a3 3 0 010 6h-2" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 6c0-2 2-3 2-5M16 6c0-2 2-3 2-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>NOIR</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button id="theme-toggle" aria-label="Toggle theme">
+          <span class="sun">☀️</span>
+          <span class="moon">🌙</span>
+        </button>
+        <button class="nav-cta">Reserve Table</button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+  <section id="home" class="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-bg-beans"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Est. 2018 · Specialty Coffee</div>
+      <h1 class="hero-title">
+        <span class="line1">Freshly</span>
+        <span class="line2"><em>Brewed</em></span>
+        <span class="line3">Coffee</span>
+      </h1>
+      <p class="hero-sub">Where every cup tells a story. Hand-sourced beans,<br>slow-roasted to perfection in the heart of the city.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <a href="#about" class="btn-ghost">Our Story ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>12+</strong><span>Bean Origins</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>48K</strong><span>Happy Guests</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>4.9★</strong><span>Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-3d-wrapper">
+      <div class="coffee-scene">
+        <div class="scene-cup">
+          <div class="cup3d">
+            <div class="cup3d-body">
+              <div class="cup3d-liquid"></div>
+            </div>
+            <div class="cup3d-handle"></div>
+            <div class="cup3d-saucer"></div>
+          </div>
+          <div class="steam-wrap">
+            <div class="steam3d s1"></div>
+            <div class="steam3d s2"></div>
+            <div class="steam3d s3"></div>
+          </div>
+        </div>
+        <div class="floating-beans">
+          <div class="bean b1"></div>
+          <div class="bean b2"></div>
+          <div class="bean b3"></div>
+          <div class="bean b4"></div>
+          <div class="bean b5"></div>
+          <div class="bean b6"></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ ABOUT ═══════════════════════════ -->
+  <section id="about" class="about">
+    <div class="about-container">
+      <div class="about-image-block">
+        <div class="about-img-frame">
+          <div class="about-img-placeholder">
+            <div class="img-coffee-art">
+              <div class="latte-art"></div>
+            </div>
+          </div>
+          <div class="about-img-tag">Since 2018</div>
+        </div>
+        <div class="about-img-secondary">
+          <div class="beans-illustration">
+            <div class="il-bean b1"></div>
+            <div class="il-bean b2"></div>
+            <div class="il-bean b3"></div>
+          </div>
+          <p>Single-origin<br/>specialty beans</p>
+        </div>
+      </div>
+      <div class="about-text-block">
+        <p class="section-label reveal">Our Story</p>
+        <h2 class="section-title reveal">Born from a <em>passion</em><br/>for the perfect cup</h2>
+        <p class="about-body reveal">NOIR began in a sunlit garage with one roaster, two mugs, and an obsession with flavour. We scour remote highlands from Ethiopia to Colombia, forging direct relationships with farmers who share our relentless pursuit of quality.</p>
+        <p class="about-body reveal">Every cup you hold passed through the hands of artisans across three continents. We believe coffee is culture—and we brew it with reverence.</p>
+        <div class="about-pillars reveal">
+          <div class="pillar">
+            <div class="pillar-icon">🌿</div>
+            <div>
+              <strong>Direct Trade</strong>
+              <span>Ethical sourcing from family farms</span>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🔥</div>
+            <div>
+              <strong>Slow Roasted</strong>
+              <span>12–14 min profiles, in-house</span>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">♻️</div>
+            <div>
+              <strong>Zero Waste</strong>
+              <span>Compostable, carbon-offset ops</span>
+            </div>
+          </div>
+        </div>
+        <a href="#menu" class="btn-primary reveal">Taste the Difference</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ MENU ═══════════════════════════ -->
+  <section id="menu" class="menu">
+    <div class="section-header">
+      <p class="section-label reveal">Craft Beverages</p>
+      <h2 class="section-title reveal">Our <em>Signature</em> Menu</h2>
+      <p class="section-sub reveal">Meticulously crafted with single-origin beans and seasonal ingredients</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="tab active" data-cat="espresso">Espresso</button>
+      <button class="tab" data-cat="cappuccino">Cappuccino</button>
+      <button class="tab" data-cat="latte">Latte</button>
+      <button class="tab" data-cat="cold">Cold Brew</button>
+    </div>
+    <div class="menu-grid" id="menu-grid">
+      <!-- JS populated -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ GALLERY ═══════════════════════════ -->
+  <section id="gallery" class="gallery">
+    <div class="section-header">
+      <p class="section-label reveal">Visual Diary</p>
+      <h2 class="section-title reveal">Inside <em>NOIR</em></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item g-tall reveal" data-src="1" data-caption="Morning ritual at NOIR">
+        <div class="g-visual v1"><div class="g-overlay"><span>Morning Light</span></div></div>
+      </div>
+      <div class="g-item reveal" data-src="2" data-caption="Single origin espresso">
+        <div class="g-visual v2"><div class="g-overlay"><span>Single Origin</span></div></div>
+      </div>
+      <div class="g-item reveal" data-src="3" data-caption="Latte art by our baristas">
+        <div class="g-visual v3"><div class="g-overlay"><span>Latte Art</span></div></div>
+      </div>
+      <div class="g-item g-wide reveal" data-src="4" data-caption="Our cozy interior">
+        <div class="g-visual v4"><div class="g-overlay"><span>The Interior</span></div></div>
+      </div>
+      <div class="g-item reveal" data-src="5" data-caption="Cold brew collection">
+        <div class="g-visual v5"><div class="g-overlay"><span>Cold Brew</span></div></div>
+      </div>
+      <div class="g-item reveal" data-src="6" data-caption="Freshly baked pastries">
+        <div class="g-visual v6"><div class="g-overlay"><span>Pastries</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lb-close">✕</button>
+    <div class="lb-content">
+      <div class="lb-visual" id="lb-visual"></div>
+      <p class="lb-caption" id="lb-caption"></p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ SERVICES ═══════════════════════════ -->
+  <section id="services" class="services">
+    <div class="section-header">
+      <p class="section-label reveal">What We Offer</p>
+      <h2 class="section-title reveal">More Than Just <em>Coffee</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="sc-icon">🪑</div>
+        <h3>Dine In</h3>
+        <p>Sink into our hand-crafted velvet chairs. Stay as long as you need in our warmly lit, acoustically perfect space.</p>
+        <div class="sc-tag">Open 7AM–11PM</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-icon">📦</div>
+        <h3>Takeaway</h3>
+        <p>On the go? Our signature cups are crafted with the same care whether you stay or fly. Zero-waste packaging.</p>
+        <div class="sc-tag">5 min pickup</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-icon">📶</div>
+        <h3>Free WiFi</h3>
+        <p>High-speed fibre throughout. Dedicated work zones with power outlets. Your remote office, elevated.</p>
+        <div class="sc-tag">500 Mbps</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-icon">🎉</div>
+        <h3>Private Events</h3>
+        <p>Cupping sessions, corporate brunches, intimate celebrations. We tailor every detail to your occasion.</p>
+        <div class="sc-tag">Up to 60 guests</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-icon">🚲</div>
+        <h3>Delivery</h3>
+        <p>Fresh to your doorstep within 30 minutes. Our thermal carriers maintain perfect brew temperature.</p>
+        <div class="sc-tag">3km radius</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-icon">🎓</div>
+        <h3>Barista Classes</h3>
+        <p>Learn the craft. Our master baristas teach latte art, espresso dialing, and home brewing every Saturday.</p>
+        <div class="sc-tag">Weekends only</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ TESTIMONIALS ═══════════════════════════ -->
+  <section class="testimonials">
+    <div class="section-header">
+      <p class="section-label reveal">Kind Words</p>
+      <h2 class="section-title reveal">What Our <em>Guests</em> Say</h2>
+    </div>
+    <div class="testimonial-slider" id="testimonial-slider">
+      <div class="testimonial-track" id="testimonial-track">
+        <div class="testimonial-card">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-text">"NOIR completely ruined every other coffee shop for me. The single-origin Ethiopian they brew is transcendent—like drinking liquid velvet. The space is a sanctuary."</p>
+          <div class="tc-author">
+            <div class="tc-avatar a1"></div>
+            <div><strong>Priya Sharma</strong><span>Food Critic, The Tribune</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-text">"I work here three days a week. The WiFi is faster than my office, the Flat White is perfect every single time, and the baristas remember my name. This place is home."</p>
+          <div class="tc-author">
+            <div class="tc-avatar a2"></div>
+            <div><strong>Arjun Mehta</strong><span>Freelance Designer</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-text">"We hosted our product launch event here. The team was impeccable—every detail attended to. The cold brew bar they set up was the highlight of the evening."</p>
+          <div class="tc-author">
+            <div class="tc-avatar a3"></div>
+            <div><strong>Riya Kapoor</strong><span>Co-founder, Bloom Studio</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-text">"The barista masterclass was honestly one of the best experiences of this year. I finally understand what 'dialing in' means—and my morning espresso has never been better."</p>
+          <div class="tc-author">
+            <div class="tc-avatar a4"></div>
+            <div><strong>Vikram Das</strong><span>Home Brewing Enthusiast</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button id="prev-btn" class="slider-btn">←</button>
+        <div class="slider-dots" id="slider-dots"></div>
+        <button id="next-btn" class="slider-btn">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ CONTACT ═══════════════════════════ -->
+  <section id="contact" class="contact">
+    <div class="contact-container">
+      <div class="contact-info">
+        <p class="section-label reveal">Get in Touch</p>
+        <h2 class="section-title reveal">Visit Us or <em>Reach Out</em></h2>
+        <div class="contact-details reveal">
+          <div class="cd-item">
+            <span class="cd-icon">📍</span>
+            <div>
+              <strong>Location</strong>
+              <p>42, Sadar Bazaar Lane,<br/>Agra, UP 282001</p>
+            </div>
+          </div>
+          <div class="cd-item">
+            <span class="cd-icon">🕐</span>
+            <div>
+              <strong>Hours</strong>
+              <p>Mon–Fri: 7AM – 11PM<br/>Sat–Sun: 8AM – Midnight</p>
+            </div>
+          </div>
+          <div class="cd-item">
+            <span class="cd-icon">📞</span>
+            <div>
+              <strong>Phone</strong>
+              <p>+91 98765 43210</p>
+            </div>
+          </div>
+          <div class="cd-item">
+            <span class="cd-icon">✉️</span>
+            <div>
+              <strong>Email</strong>
+              <p>hello@noircafe.in</p>
+            </div>
+          </div>
+        </div>
+        <div class="social-links reveal">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form-block">
+        <form class="contact-form reveal" id="contact-form">
+          <h3>Send a Message</h3>
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Priya Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="hello@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Table reservation, Event inquiry…" />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell us how we can help…" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary form-submit">Send Message ↗</button>
+          <div class="form-success" id="form-success">✓ Message sent! We'll reply within 24 hours.</div>
+        </form>
+      </div>
+    </div>
+    <div class="map-block reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3549.6!2d78.0081!3d27.1767!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjfCsDEwJzM2LjEiTiA3OMKwMDAnMjkuMiJF!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin"
+        width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade" title="NOIR Café Location">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#home" class="logo footer-logo">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <path d="M6 10h16v14a4 4 0 01-4 4H10a4 4 0 01-4-4V10z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M22 13h2a3 3 0 010 6h-2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 6c0-2 2-3 2-5M16 6c0-2 2-3 2-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>NOIR</span>
+        </a>
+        <p>Artisan coffee, sourced ethically,<br/>brewed with obsession.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Menu Highlights</h4>
+        <ul>
+          <li><a href="#menu">Signature Espresso</a></li>
+          <li><a href="#menu">NOIR Flat White</a></li>
+          <li><a href="#menu">Cold Brew Reserve</a></li>
+          <li><a href="#menu">Cascara Lemonade</a></li>
+          <li><a href="#menu">Seasonal Specials</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Stay in the Loop</h4>
+        <p>Monthly drops: seasonal menus, brewing tips, and exclusive events.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="your@email.com" />
+          <button>→</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NOIR Artisan Coffee House. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button id="scroll-top" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
